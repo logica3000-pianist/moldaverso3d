@@ -32,8 +32,13 @@ for(const d of [-1,1])$(d<0?'.prev':'.next').onclick=()=>rail.scrollBy({left:d*r
 const topics=['Harry Potter','Marvel','Disney','Star Wars','Pokémon','One Piece','Minecraft','Chaves','Dragon Ball','Batman','Naruto'];
 $('#themes').innerHTML=topics.map(t=>'<button data-topic="'+t+'">'+t+'</button>').join('');
 const films=[
+ {key:'frida',name:'Frida Kahlo',length:30,product:'8005744216',copy:'O vermelho das flores no cabelo reaparece na saia. Na mão, Frida segura uma pequena paleta de cores.'},
  {key:'deathstroke',name:'Deathstroke',length:34,product:'5700100359',copy:'O laranja divide a máscara ao meio e reaparece nas fivelas, nas botas e nas placas da armadura.'},
+ {key:'lulu',name:'Lulu da Pomerânia',length:34,query:'Lulu da Pomerânia',copy:'Os tons de caramelo dão lugar ao creme nas pontas dos pelos. Na bandana vermelha, uma patinha branca.'},
  {key:'britney',name:'Britney Spears',length:29,product:'5392846621',copy:'As duas tranças, os laços cor-de-rosa e a camisa com nó lembram o primeiro clipe da cantora.'},
+ {key:'maskara',name:'O Máskara',length:29,product:'7811595784',copy:'A aba do chapéu projeta uma sombra sobre o rosto verde. Repare na faixa preta e nos detalhes da gravata.'},
+ {key:'personalizados',name:'Personalizados',length:26,copy:'Óculos, becas e vestidos de festa. A câmera passeia pelas miniaturas e mostra os detalhes escolhidos para cada uma.'},
+ {key:'dexter',name:'Dexter Morgan',length:30,product:'5655424173',copy:'O verde da camisa e o preto do avental destacam o vermelho na lâmina. Observe o desenho das mechas do cabelo.'},
  {key:'palco',name:'Michael Jackson • Coleção',length:33,query:'Michael Jackson',copy:'Uma coleção de figurinos do Michael Jackson. A câmera percorre as miniaturas e revela as diferentes poses, jaquetas e penteados.'},
  {key:'estilos',name:'Três estilos',wide:true,length:34,copy:'Um conjunto branco, um vestido azul de babados e uma calça verde com franjas. Três peças lado a lado, cada uma com seu próprio figurino.'},
  {key:'formatura',name:'Futebol e formatura',wide:true,length:37,copy:'Uma camisa de futebol, duas becas e bases com nomes. Peças personalizadas para guardar uma lembrança.'},
@@ -124,7 +129,7 @@ function playFilm(f){
  const index=films.indexOf(f);
  const product=byId.get(f.product||f.key);
  const action=product?'<button class="btn gold" data-open="'+product[0]+'">Ver peça no catálogo '+icon('arrow')+'</button>':
- f.query?'<button class="btn gold" data-collection="Michael Jackson">Explorar a coleção '+icon('arrow')+'</button>':
+ f.query?'<button class="btn gold" data-collection="'+escapeText(f.query)+'">Explorar a coleção '+icon('arrow')+'</button>':
  '<a class="btn gold" href="#encomenda" data-custom>Encomendar uma peça '+icon('arrow')+'</a>';
  const about=f.copy||'Filmagem da peça pronta. Veja as fotos e o prazo de fabricação no catálogo.';
  stopPlayer();

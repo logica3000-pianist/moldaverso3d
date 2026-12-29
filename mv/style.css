@@ -85,7 +85,7 @@ dialog[open]{animation:appear .22s ease-out}
 
 /* Filmagens do ateliê */
 #clips{grid-template-columns:repeat(12,minmax(0,1fr))}
-#clips .portrait-film{grid-column:span 4;aspect-ratio:.87}
+#clips .portrait-film{grid-column:span 3;aspect-ratio:.72}
 #clips .wide{grid-column:span 6;aspect-ratio:1.7}
 #clips .original-film{grid-column:span 3}
 #clips .wide:after{background:linear-gradient(transparent 54%,#050508eb)}
@@ -109,9 +109,8 @@ dialog[open]{animation:appear .22s ease-out}
 .panorama+.info .share{justify-self:start}
 @media(max-width:750px){
  #clips .portrait-film,#clips .original-film{grid-column:span 6;aspect-ratio:.72}
- #clips .wide,#clips [data-video="palco"]{grid-column:span 12;aspect-ratio:1.72}
- #clips [data-video="palco"]{aspect-ratio:1.15}#clips [data-video="palco"] video{object-position:50% 55%}
- #clips .wide:after,#clips [data-video="palco"]:after{background:linear-gradient(transparent 62%,#020204eb)}
+ #clips .wide{grid-column:span 12;aspect-ratio:1.72}
+ #clips .wide:after{background:linear-gradient(transparent 62%,#020204eb)}
  .panorama+.info{display:block;padding:18px 20px 24px}
  .panorama+.info h2,.panorama+.info p,.panorama+.info .btn{margin-top:12px}
  .screening-info .film-controls{margin-top:18px}
