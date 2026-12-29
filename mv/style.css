@@ -74,3 +74,7 @@ dialog[open]{animation:appear .22s ease-out}
 .contact a:hover{text-decoration:underline;text-underline-offset:4px}
 .bespoke p{margin-bottom:22px}
 @media(max-width:370px){.bespoke .gold{padding:14px 16px;font-size:14px}}
+.owners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:6px}
+.owners span{display:block;margin-top:3px}
+@media(max-width:440px){.owners{gap:10px}.owners strong{font-size:16px}.owners span{font-size:13px}}
+@media(max-width:365px){.owners{grid-template-columns:1fr}}
