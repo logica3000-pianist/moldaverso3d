@@ -81,3 +81,4 @@ dialog[open]{animation:appear .22s ease-out}
 .art-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;padding:10px 0;border-block:1px solid var(--line);margin:3px 0}
 .art-credit strong{font-size:13px;letter-spacing:.05em;font-weight:600}
 @media(max-width:440px){.art-credit{display:grid}.art-credit strong{font-size:12px}}
+.art-credit+.art-credit{border-top:none;padding-top:0;margin-top:0}
