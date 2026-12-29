@@ -47,7 +47,7 @@ const findFilm=id=>films.find(f=>f.key===id||f.product===id);
 function movieTag(f,playing=false){
  const source=f.copy?'mv/gallery/'+f.key:'mv/MLB'+f.key;
  const poster=f.copy?source:'mv/film'+f.key;
- return '<video muted playsinline '+(playing?'autoplay controls aria-label="'+f.name+'"':'loop preload="none" aria-hidden="true"')+' poster="'+poster+'.webp" src="'+source+'.mp4"></video>';
+ return '<video muted playsinline '+(playing?'autoplay controls aria-label="'+f.name+'"':'loop preload="none" aria-hidden="true"')+' poster="'+poster+'.webp" src="'+source+'.mp4?v=8"></video>';
 }
 $('#clips').innerHTML=films.map(f=>'<button class="'+(f.wide?'wide':f.copy?'portrait-film':'original-film')+'" data-video="'+f.key+'" aria-label="Assistir a '+f.name+'">'+movieTag(f)+'<b>0:'+f.length+'</b><span>'+icon('play')+f.name+'</span></button>').join('');
 const previews=document.querySelectorAll('#clips video,#macro video');
@@ -77,9 +77,42 @@ function go(){$('#catalogo').scrollIntoView()}
 $('#saved').onclick=()=>{reset('',true);go()};
 $('#searchBtn').onclick=()=>{reset();go();search.focus({preventScroll:true})};
 search.oninput=type.onchange=sort.onchange=render;$('#more').onclick=more;render();
+function stopPlayer(){
+ const video=$('#detail video');
+ if(video){video.pause();video.muted=true}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayer()});
+function showPlayer(){
+ const video=$('#detail video');
+ const sound=document.createElement('button');
+ sound.className='sound';
+ sound.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg><span></span>';
+ const audible=()=>!video.muted&&video.volume>0;
+ function sync(){
+  sound.classList.toggle('active',audible());
+  sound.querySelector('span').textContent=audible()?'Desativar som':'Ativar som';
+ }
+ sound.onclick=()=>{
+  if(audible())video.muted=true;
+  else{
+   if(!video.volume)video.volume=0.6;
+   video.muted=false;
+   if(video.paused)video.play().catch(sync)
+  }
+  sync()
+ };
+ video.addEventListener('volumechange',sync);
+ $('#detail .eyebrow').append(sound);
+ sync();
+ dialog.onkeydown=null;
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ playClips()
+}
 $('#macro').onclick=()=>{
- $('#detail').innerHTML='<div class="media macro"><video autoplay muted playsinline controls loop aria-label="Close da pintura de David Bowie" src="mv/close.mp4" poster="mv/close.webp"></video></div><div class="info"><div class="eyebrow"><i></i> Filmagem original</div><h2>De perto</h2><p>Repare nas pinceladas que acompanham as mechas e no encontro entre o vermelho e o azul do raio.</p><p>Trecho ampliado e em câmera lenta da peça pintada à mão pela equipe do ateliê.</p><button class="btn dark" data-video="5569412901">Ver vídeo completo '+icon('play')+'</button><button class="btn" data-open="5569412901">Conhecer a peça '+icon('arrow')+'</button></div>';
- dialog.onkeydown=null;dialog.showModal();dialog.scrollTop=0;playClips()
+ stopPlayer();
+ $('#detail').innerHTML='<div class="media macro"><video autoplay muted playsinline controls loop aria-label="Close da pintura de David Bowie" src="mv/close.mp4?v=8" poster="mv/close.webp"></video></div><div class="info"><div class="eyebrow">Filmagem original</div><h2>De perto</h2><p>Repare nas pinceladas que acompanham as mechas e no encontro entre o vermelho e o azul do raio.</p><p>Trecho ampliado e em câmera lenta da peça pintada à mão pela equipe do ateliê.</p><button class="btn dark" data-video="5569412901">Ver vídeo completo '+icon('play')+'</button><button class="btn" data-open="5569412901">Conhecer a peça '+icon('arrow')+'</button></div>';
+ showPlayer()
 };
 function addShare(kind,id){
  const share=document.createElement('button');share.className='share';share.textContent=kind==='video'?'Copiar link do vídeo':'Copiar link da peça';$('.info').append(share);
@@ -94,24 +127,23 @@ function playFilm(f){
  f.query?'<button class="btn gold" data-collection="Michael Jackson">Explorar a coleção '+icon('arrow')+'</button>':
  '<a class="btn gold" href="#encomenda" data-custom>Encomendar uma peça '+icon('arrow')+'</a>';
  const about=f.copy||'Filmagem da peça pronta. Veja as fotos e o prazo de fabricação no catálogo.';
+ stopPlayer();
  $('#detail').innerHTML='<div class="media screening '+(f.wide?'panorama':'')+'">'+movieTag(f,true)+'</div><div class="info screening-info"><div class="eyebrow">Filmagem original</div><h2>'+f.name+'</h2><p>'+about+'</p>'+action+
  '<div class="film-controls"><button class="thumbArrow prev" aria-label="Vídeo anterior" data-video="'+films[(index+films.length-1)%films.length].key+'">'+icon('arrow')+'</button><span>'+(index+1)+' / '+films.length+'</span><button class="thumbArrow next" aria-label="Próximo vídeo" data-video="'+films[(index+1)%films.length].key+'">'+icon('arrow')+'</button></div></div>';
  addShare('video',f.key);
- dialog.onkeydown=null;
- if(!dialog.open)dialog.showModal();
- dialog.scrollTop=0;
- playClips();
+ showPlayer();
 }
 function show(id){
  const p=byId.get(id);if(!p)return;
  const url='https://produto.mercadolivre.com.br/MLB-'+id+'-'+p[3],n=p[4].length;
+ stopPlayer();
  $('#detail').innerHTML='<div class="media">'+('<img alt="'+title(p)+'" src="'+src(p,0,true)+'">'+(n>1?'<div class="thumbs"><button aria-label="Foto anterior" class="thumbArrow prev">'+icon('arrow')+'</button><span>1 / '+n+'</span><button aria-label="Próxima foto" class="thumbArrow next">'+icon('arrow')+'</button></div>':''))+'</div><div class="info"><div class="line"><span class="eyebrow">'+categories[p[2]]+'</span>'+like(id)+'</div><h2>'+title(p)+'</h2><p>'+escapeText(p[1])+'</p>'+(p[5]?'<strong>Prazo de fabricação • '+escapeText(p[5])+'</strong>':'')+'<p>Confira o preço de hoje, o frete e a previsão de entrega no Mercado Livre.</p><a target="_blank" rel="noopener" class="btn gold" href="'+escapeText(url)+'">Ver no Mercado Livre '+icon('arrow','out')+'</a>'+(movies.includes(id)?'<button class="btn" data-video="'+id+'">'+icon('play')+'Assistir ao vídeo</button>':'')+'</div>';
  dialog.onkeydown=null;
  if(n>1){let i=0;const move=d=>{i=(i+d+n)%n;const el=$('.media img');delete el.dataset.retry;el.src=src(p,i,true);$('.thumbs span').textContent=(i+1)+' / '+n};$('.thumbs .prev').onclick=()=>move(-1);$('.thumbs .next').onclick=()=>move(1);dialog.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}
  addShare('peca',id);
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;playClips()
 }
-$('#exit').onclick=()=>dialog.close();dialog.onclose=()=>{$('#detail').replaceChildren();playClips()};
+$('#exit').onclick=()=>dialog.close();dialog.onclose=()=>{if(dialog.open)return;stopPlayer();$('#detail').replaceChildren();playClips()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(e.target===dialog)dialog.close();
