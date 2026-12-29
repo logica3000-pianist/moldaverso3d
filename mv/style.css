@@ -78,3 +78,6 @@ dialog[open]{animation:appear .22s ease-out}
 .owners span{display:block;margin-top:3px}
 @media(max-width:440px){.owners{gap:10px}.owners strong{font-size:16px}.owners span{font-size:13px}}
 @media(max-width:365px){.owners{grid-template-columns:1fr}}
+.art-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;padding:10px 0;border-block:1px solid var(--line);margin:3px 0}
+.art-credit strong{font-size:13px;letter-spacing:.05em;font-weight:600}
+@media(max-width:440px){.art-credit{display:grid}.art-credit strong{font-size:12px}}
