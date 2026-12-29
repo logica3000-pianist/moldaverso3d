@@ -66,3 +66,11 @@ dialog[open]{animation:appear .22s ease-out}
 @media(max-width:750px){.zoom svg{right:0;bottom:0;padding:3px;width:23px;height:23px;background:#08090bd1;border-radius:50%}.signature{width:93%}.rail button:last-child small{display:none}}
 @media(min-width:751px) and (max-width:965px){.sign{right:1%;bottom:3%;font-size:15px}.scene{background-size:cover;background-position:58% center}}
 @media(max-width:370px){.sign{right:2%;font-size:13px;gap:2px}}
+
+.contact{font-style:normal;display:grid;gap:4px;border-left:2px solid var(--gold);padding-left:16px;margin:0 0 24px}
+.contact strong{font-size:19px;font-weight:600}
+.contact span{font-size:14px;color:var(--muted)}
+.contact a{font-size:18px;width:fit-content;font-weight:550;color:var(--gold);margin-top:3px}
+.contact a:hover{text-decoration:underline;text-underline-offset:4px}
+.bespoke p{margin-bottom:22px}
+@media(max-width:370px){.bespoke .gold{padding:14px 16px;font-size:14px}}

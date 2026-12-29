@@ -60,7 +60,7 @@ $('#saved').onclick=()=>{reset('',true);go()};
 $('#searchBtn').onclick=()=>{reset();go();search.focus({preventScroll:true})};
 search.oninput=type.onchange=sort.onchange=render;$('#more').onclick=more;render();
 $('#macro').onclick=()=>{
- $('#detail').innerHTML='<div class="media macro"><video autoplay muted playsinline controls loop aria-label="Close da pintura de David Bowie" src="mv/close.mp4" poster="mv/close.webp"></video></div><div class="info"><div class="eyebrow"><i></i> Filmagem original</div><h2>De perto</h2><p>Repare nas pinceladas que acompanham as mechas e no encontro entre o vermelho e o azul do raio.</p><p>Trecho ampliado e em câmera lenta da peça pintada à mão por Rodrigo.</p><button class="btn dark" data-video="5569412901">Ver vídeo completo '+icon('play')+'</button><button class="btn" data-open="5569412901">Conhecer a peça '+icon('arrow')+'</button></div>';
+ $('#detail').innerHTML='<div class="media macro"><video autoplay muted playsinline controls loop aria-label="Close da pintura de David Bowie" src="mv/close.mp4" poster="mv/close.webp"></video></div><div class="info"><div class="eyebrow"><i></i> Filmagem original</div><h2>De perto</h2><p>Repare nas pinceladas que acompanham as mechas e no encontro entre o vermelho e o azul do raio.</p><p>Trecho ampliado e em câmera lenta da peça pintada à mão pela equipe do ateliê.</p><button class="btn dark" data-video="5569412901">Ver vídeo completo '+icon('play')+'</button><button class="btn" data-open="5569412901">Conhecer a peça '+icon('arrow')+'</button></div>';
  dialog.onkeydown=null;dialog.showModal();dialog.scrollTop=0;playClips()
 };
 function show(id,video=false){
