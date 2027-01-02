@@ -1,0 +1,36 @@
+{
+ "name": "Escola Moldaverso",
+ "short_name": "Moldaverso",
+ "lang": "pt-BR",
+ "id": "./",
+ "scope": "./",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#faf9f6",
+ "theme_color": "#ffffff",
+ "description": "Formação em pintura 3D em PLA. Estude, registre suas misturas e pratique na bancada.",
+ "icons": [
+  {
+   "src": "./icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-mask.png",
+   "type": "image/png",
+   "sizes": "512x512",
+   "purpose": "maskable"
+  }
+ ],
+ "categories": [
+  "education",
+  "art"
+ ]
+}
